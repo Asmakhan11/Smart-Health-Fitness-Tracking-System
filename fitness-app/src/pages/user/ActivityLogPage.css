@@ -1,0 +1,75 @@
+/* ActivityLogPage.css */
+
+/* Container like HealthReading */
+.activity-page {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #fff; /* white card */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Page title */
+.activity-page h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1b1f2a;
+}
+
+/* Table styling */
+.activity-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.activity-table th,
+.activity-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.activity-table th {
+  background-color: #f7f7f7;
+  color: #1b1f2a;
+}
+
+.activity-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.activity-table tbody tr:hover {
+  background-color: #f1f1f1;
+  transition: 0.2s;
+}
+
+/* Responsive table */
+@media (max-width: 600px) {
+  .activity-table, 
+  .activity-table thead, 
+  .activity-table tbody, 
+  .activity-table th, 
+  .activity-table td, 
+  .activity-table tr { 
+    display: block; 
+  }
+
+  .activity-table tr { margin-bottom: 15px; }
+
+  .activity-table td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+  }
+
+  .activity-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    width: 45%;
+    font-weight: 600;
+    text-align: left;
+  }
+}

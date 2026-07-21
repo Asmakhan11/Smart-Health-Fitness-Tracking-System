@@ -1,0 +1,55 @@
+/* ===== Health Summary full width ===== */
+.health-summary {
+  grid-column: span 2;
+}
+
+/* ===== Grid inside card ===== */
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+/* ===== Individual stat box (glassy soft) ===== */
+.health-item {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(231, 158, 207, 0.22);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.health-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(231, 158, 207, 0.25);
+}
+
+/* ===== Label ===== */
+.health-item .label {
+  font-size: 13px;
+  color: #d6c7d2;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+/* ===== Value ===== */
+.health-item .value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f4e9f1;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .health-summary {
+    grid-column: span 1;
+  }
+
+  .health-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,91 @@
+/* =========================
+   PAGE BACKGROUND
+========================= */
+.health-setup {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(circle at top, #0c3b55, #04131f); /* dark theme like Login */
+  padding: 40px 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+}
+
+/* Labels */
+.health-setup label {
+  color: #fff; /* white text for dark theme */
+}
+
+/* Title */
+.health-setup h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #fff; /* white title */
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* Form card */
+.health-setup form {
+  width: 100%;
+  max-width: 420px;
+  background: #062438; /* dark card background */
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(130, 47, 181, 0.6); /* dark shadow */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Inputs */
+.health-setup input,
+.health-setup select {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #334155; /* dark border */
+  font-size: 14px;
+  outline: none;
+  background: #0b2c45; /* dark input background */
+  color: #fff;
+  transition: border 0.25s ease, box-shadow 0.25s ease;
+}
+
+.health-setup input:focus,
+.health-setup select:focus {
+  border-color:  #c386f5; /* logout theme highlight */
+  box-shadow: 0 0 0 1px #c386f5; /* pink glow */
+}
+
+/* Button (logout theme) */
+.health-setup .btn-start {
+  margin-top: 12px;
+  background: linear-gradient(135deg, #0a3b5c, #c386f5); /* logout theme */
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(147, 60, 227, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.health-setup .btn-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(151, 82, 203, 0.45);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .health-setup h1 {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .health-setup form {
+    padding: 22px;
+  }
+}

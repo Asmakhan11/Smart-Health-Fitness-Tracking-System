@@ -1,0 +1,36 @@
+.weight-tracker {
+  padding: 20px;
+}
+
+.weight-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.weight-form input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.weight-form button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.weight-history {
+  margin-top: 10px;
+}
+
+.weight-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}

@@ -1,0 +1,347 @@
+:root {
+  --nav-start: #362536;
+  --nav-end: #4a374a;
+  --primary: #e79ecf;
+  --primary-light: #f7d1e0;
+  --text-light: #f3eef2;
+  --text-muted: #b3a1b3;
+}
+
+/* Navbar base */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, var(--nav-start), var(--nav-end));
+  color: var(--text-light);
+  position: relative;
+  z-index: 1000;
+}
+
+/* Left */
+.nav-left {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.hamburger {
+  margin-left: auto;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logo-icon {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hamburger */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger .line {
+  width: 24px;
+  height: 3px;
+  background: var(--text-light);
+  transition: all 0.3s ease;
+}
+
+/* Hamburger → Cross */
+.hamburger.open .line:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open .line:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open .line:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+  display: none;
+}
+
+.mobile-menu.open {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  background: linear-gradient(135deg,#04131f, #0a3b5c);
+  padding: 24px 0;
+  align-items: center;
+}
+ 
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links li {
+  font-size: 16px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.nav-links li:hover {
+  color: var(--primary);
+}
+
+/* Buttons */
+.nav-right {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-start {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  width: 220px;
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+  .hamburger {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    background: none;
+    padding: 0;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .nav-right {
+    margin-top: 0;
+    flex-direction: row;
+  }
+
+  .btn-start {
+    width: auto;
+    border-radius: 999px;
+  }
+}
+/* ===== DESKTOP DESIGN FIX ONLY ===== */
+@media (min-width: 769px) {
+
+  /* Navbar spacing clean */
+  .navbar {
+    padding: 16px 40px;
+  }
+
+  /* Mobile-menu ko desktop me normal navbar jaisa banao */
+  .mobile-menu {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    background: none;
+    padding: 0;
+    gap: 40px;
+  }
+
+  /* Nav links LEFT side (logo ke paas) */
+  .nav-links {
+    flex-direction: row;
+    gap: 28px;
+  }
+
+  .nav-links li {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .nav-links li:hover {
+    color: var(--primary);
+  }
+  
+
+  /* Buttons RIGHT side */
+  .nav-right {
+    margin-left: auto;
+    flex-direction: row;
+    gap: 14px;
+  }
+
+  /* Login / Signup buttons – OLD CLEAN STYLE */
+  .btn-start {
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 769px) {
+  /* Keep nav-links (Home, Progress, etc.) on the left */
+  .mobile-menu {
+    display: flex;
+    justify-content: space-between; /* key to separate left/right */
+    align-items: center;
+  }
+
+  /* nav-right stays on the right */
+  .nav-right {
+    margin-left: auto;
+  }
+}
+@media (min-width: 769px) {
+  .mobile-menu,
+  .nav-links {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+}
+.nav-links li {
+  cursor: pointer;
+}
+
+.nav-links li:hover {
+  color: var(--primary);
+}
+:root {
+  --nav-start: #362536;
+  --nav-end: #4a374a;
+  --primary: #e79ecf;
+  --primary-light: #f7d1e0;
+  --text-light: #f3eef2;
+  --text-muted: #b3a1b3;
+    --dark-main: #04131f;       /* deep hero dark */
+  --dark-soft: #0a3b5c; 
+}
+
+/* ===== PAGE WRAPPER ===== */
+.diet-container {
+  max-width: 520px;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--dark-soft), var(--dark-main));
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ===== TITLE ===== */
+.diet-container h2 {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--primary-light);
+}
+
+/* ===== LABELS ===== */
+.diet-container label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ===== INPUTS & SELECT ===== */
+.diet-container input,
+.diet-container select {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.diet-container input:focus,
+.diet-container select:focus {
+  border-color: var(--primary);
+  background: rgba(37, 47, 179, 0.08);
+}
+
+/* ===== BUTTON BASE ===== */
+.diet-container button {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+/* ➕ Add Meal Button */
+.add-meal-btn {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #2a1d2b;
+}
+
+.add-meal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(145, 52, 114, 0.35);
+}
+
+/* 📋 Import From Plan Button */
+.plan-meal-btn {
+  background: linear-gradient(135deg, #8b5cf6, #c084fc);
+  color: white;
+}
+
+.plan-meal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(192, 132, 252, 0.35);
+}
+
+/* ===== DIVIDER ===== */
+.diet-container hr {
+  border: none;
+  height: 1px;
+  background: rgba(151, 34, 34, 0.1);
+  margin: 18px 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .diet-container {
+    margin: 25px 15px;
+    padding: 22px;
+  }
+}

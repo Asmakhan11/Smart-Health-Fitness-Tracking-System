@@ -1,0 +1,120 @@
+:root {
+  --dark-main: #04131f;
+  --dark-soft: #0a3b5c;
+  --accent: #c386f5;
+  --accent-light: #a06de8;
+  --text-light: #fcfcfc;
+  --glass: rgba(255,255,255,0.08);
+  --font-family: "Inter", sans-serif;
+}
+
+/* Signup page wrapper */
+.signup-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-family);
+}
+
+/* Animated background */
+.bg-animated {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(-45deg, #04131f, #0a3b5c, #1b2b52, #04131f);
+  background-size: 400% 400%;
+  animation: gradientMove 20s ease infinite;
+  z-index: 0;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating orbs */
+.floating {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.6;
+  animation: float 10s ease-in-out infinite;
+}
+
+.circle1 { width: 300px; height: 300px; background: var(--accent); top: 15%; left: 5%; }
+.circle2 { width: 250px; height: 250px; background: var(--accent-light); bottom: 20%; right: 8%; }
+.circle3 { width: 200px; height: 200px; background: #6fd3ff; top: 65%; left: 45%; }
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-40px); }
+  100% { transform: translateY(0); }
+}
+
+/* All previous signup card styles remain unchanged */
+.signup-card { position: relative; z-index: 2; width: 520px; background: var(--glass); backdrop-filter: blur(16px); border-radius: 28px; padding: 40px; box-shadow: 0 30px 70px rgba(160,109,232,0.35); text-align: center; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.signup-card:hover { transform: translateY(-4px); box-shadow: 0 40px 90px rgba(160,109,232,0.45); }
+.btn-back { background: transparent; border: none; color: var(--accent); font-size: 14px; cursor: pointer; margin-bottom: 16px; text-align: left; }
+.btn-back:hover { color: var(--accent-light); text-decoration: underline; }
+.signup-card h2 { font-size: 28px; font-weight: 700; background: linear-gradient(135deg, var(--accent-light), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+.signup-card p { font-size: 14px; color: white; margin-bottom: 24px; }
+.signup-form { display: flex; flex-direction: column; gap: 14px; }
+.signup-form input, .signup-form select { background: rgba(255,255,255,0.1); border: none; padding: 14px 16px; border-radius: 12px; color: rgb(242, 240, 240); font-size: 14px; cursor: pointer; transition: outline 0.3s ease, box-shadow 0.3s ease; }
+.signup-form input::placeholder { color: #f9f5f5; }
+.signup-form input:focus, .signup-form select:focus { outline: 2px solid var(--accent); box-shadow: 0 0 8px var(--accent-light); }
+.signup-form select option { background: rgba(0,0,0,0.8); color: white; }
+.btn-signup { margin-top: 12px; background: linear-gradient(135deg, var(--accent-light), var(--accent)); border: none; padding: 14px; border-radius: 14px; color: white; font-size: 15px; cursor: pointer; font-weight: 600; box-shadow: 0 10px 28px rgba(160,109,232,0.35); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.btn-signup:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(160,109,232,0.45); }
+.login-link { margin-top: 18px; font-size: 13px; display: block; color: var(--text-light); }
+.login-link a { color: var(--accent); text-decoration: none; transition: color 0.25s ease; }
+.login-link a:hover { color: var(--accent-light); text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .signup-card { width: 90%; padding: 28px 24px; }
+  .signup-card h2 { font-size: 24px; }
+  .signup-card p { font-size: 13px; }
+  .btn-signup { padding: 12px; font-size: 14px; }
+  .floating.circle1, .floating.circle2, .floating.circle3 { display: none; }
+}
+/* ROLE FIELDS (Age, Height, Gender) */
+.role-fields {
+  display: flex;
+  flex-direction: column; /* Vertical stack */
+  gap: 12px; /* spacing between inputs */
+  margin-top: 4px;
+}
+
+.role-fields input,
+.role-fields select {
+  width: 100%; /* full width */
+}
+
+/* Remove any .role-fields-inline styling */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 45px; /* eye ke liye space */
+}
+
+.toggle-eye {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  opacity: 0.7;
+  transition: 0.3s;
+}
+
+.toggle-eye:hover {
+  opacity: 1;
+}

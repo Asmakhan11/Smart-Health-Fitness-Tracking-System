@@ -1,0 +1,280 @@
+/* =========================
+   PAGE BACKGROUND
+========================= */
+.plan-container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 50px 40px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0c3b55, #04131f);
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.plan-container h1 {
+  text-align: center;
+  font-size: 2.6rem;
+  margin-bottom: 50px;
+  letter-spacing: 2px;
+}
+
+/* =========================
+   WEEK ROW LAYOUT
+========================= */
+.week-row {
+  display: grid;
+  grid-template-columns: 140px repeat(5, 1fr);
+  gap: 18px;
+  margin-bottom: 60px;
+  align-items: center;
+}
+
+/* =========================
+   WEEK SIDE BADGE
+========================= */
+.week-label {
+  height: 100%;
+  border-radius: 30px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* =========================
+   DAY CARD
+========================= */
+.day-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 55px 14px 18px;
+  min-height: 200px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+  text-align: center;
+}
+
+/* =========================
+   WEEKDAY PILL (SOFT & DECENT)
+========================= */
+.day-card h4 {
+  position: absolute;
+  top: -20px;
+  left: 14px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: #d0dfee;      /* light neutral */
+  color: #334155;           /* soft dark text */
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* =========================
+   CARD TEXT
+========================= */
+.day-card p {
+  font-size: 0.8rem;
+  margin: 6px 0;
+  opacity: 0.95;
+}
+
+/* =========================
+   WEEK COLOR THEMES
+========================= */
+
+/* ---- WEEK 1 (ORANGE) ---- */
+.week-1 .week-label {
+  background: linear-gradient(180deg,#3a92b8, #1442b7);
+}
+.week-1 .day-card {
+  background: linear-gradient(180deg, #0f4c6b, #0a2f45);
+}
+
+/* ---- WEEK 2 (PINK/PURPLE) ---- */
+.week-2 .week-label {
+  background: linear-gradient(180deg, #4c0f56, #9c05fa);
+}
+.week-2 .day-card {
+  background: linear-gradient(180deg, #10294f, #071a33);
+}
+
+/* ---- WEEK 3 (BLUE) ---- */
+.week-3 .week-label {
+  background: linear-gradient(180deg, #ca11b4, #1cc7d6);
+}
+.week-3 .day-card {
+  background: linear-gradient(180deg, #0b3d5c, #062438);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1100px) {
+  .week-row {
+    grid-template-columns: 1fr;
+  }
+
+  .week-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+    padding: 14px;
+    margin-bottom: 20px;
+  }
+
+  .day-card {
+    margin-top: 30px;
+  }
+}
+/* =========================
+   DAY CARD HOVER & CLICK EFFECT
+========================= */
+.day-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 55px 14px 18px;
+  min-height: 200px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+  text-align: center;
+  transition: all 0.3s ease; /* smooth hover */
+}
+
+/* Hover effect (lift & subtle glow) */
+.day-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(139, 13, 80, 0.7);
+}
+
+/* Active / Click effect (simulate pressed state) */
+.day-card:active {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 45px rgba(118, 14, 81, 0.65);
+}
+
+/* Optional: Slight overlay for glow without changing color */
+.day-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: rgba(135, 16, 99, 0.05); /* subtle glossy overlay */
+  pointer-events: none; /* allows click through */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.day-card:hover::after,
+.day-card:active::after {
+  opacity: 1;
+}
+/* =========================
+   MONDAY PILL MATCH WEEK COLOR
+========================= */
+.week-1 .day-card h4:first-child { /* Monday */
+  background: linear-gradient(180deg,  #3a92b8, #1442b7);
+  color: #fff;
+}
+
+.week-2 .day-card h4:first-child {
+  background: linear-gradient(180deg, #4c0f56, #9c05fa);
+  color: #fff;
+}
+
+.week-3 .day-card h4:first-child {
+  background: linear-gradient(180deg, #ca11b4, #1cc7d6);
+  color: #fff;
+}
+
+/* =========================
+   DAY CARD HOVER & CLICK EFFECT
+========================= */
+.day-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 55px 14px 18px;
+  min-height: 200px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+  text-align: center;
+  transition: all 0.3s ease; /* smooth hover */
+}
+
+/* Hover effect (lift & subtle glow) */
+.day-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px #2fa8dc;
+}
+
+/* Active / Click effect (simulate pressed state) */
+.day-card:active {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 45px #2fa8dc;
+}
+
+/* Optional: Slight overlay for glow without changing color */
+.day-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: rgba(135, 16, 99, 0.05); /* subtle glossy overlay */
+  pointer-events: none; /* allows click through */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.day-card:hover::after,
+.day-card:active::after {
+  opacity: 1;
+}
+.meals-section {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  text-align: left;
+}
+
+.meal-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.meal-item {
+  margin: 2px 0;
+  font-size: 13px;
+}
+.workout-note {
+  margin-top: 6px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.meals-section {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.25);
+  text-align: left;
+}
+
+.meal-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #ffd6f3;
+}
+
+.meal-item {
+  margin: 2px 0;
+  font-size: 13px;
+}
